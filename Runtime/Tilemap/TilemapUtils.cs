@@ -5,7 +5,7 @@ namespace Eshikivo.Tilemaps
 {
     public class TilemapUtils
     {
-        private static TileBase[][] CreateTileBaseMatrix(Tilemap tilemap)
+        public static TileBase[][] CreateTileBaseMatrix(Tilemap tilemap)
         {
             var cellBounds = tilemap.cellBounds;
             var width = cellBounds.max.x - cellBounds.min.x;
