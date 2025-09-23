@@ -10,6 +10,13 @@ namespace Eshikivo.Tilemaps
             var cellBounds = tilemap.cellBounds;
             var width = cellBounds.max.x - cellBounds.min.x;
             var height = cellBounds.max.y - cellBounds.min.y;
+
+            if (width == 0 || height == 0)
+            {
+                Debug.LogWarning($"Invalid tilemap bounds for {tilemap.name}: width={width}, height={height}");
+                return null;
+            }
+
             var allPositionsWithin = cellBounds.allPositionsWithin;
             
             TileBase[][] tiles = new TileBase[width][];
